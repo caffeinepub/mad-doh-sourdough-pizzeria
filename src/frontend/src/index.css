@@ -1,0 +1,200 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* FitTry AI - Light Mode */
+    --background: 240 20% 98%;
+    --foreground: 240 10% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 8%;
+    --primary: 267 84% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 10% 94%;
+    --secondary-foreground: 240 10% 20%;
+    --muted: 240 10% 94%;
+    --muted-foreground: 240 5% 50%;
+    --accent: 328 87% 62%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 8% 88%;
+    --input: 240 8% 88%;
+    --ring: 267 84% 58%;
+    --radius: 1rem;
+
+    /* FitTry custom tokens */
+    --fit-bg: oklch(98% 0.005 270);
+    --fit-bg2: oklch(95% 0.01 280);
+    --fit-surface: oklch(100% 0 0);
+    --fit-surface2: oklch(96% 0.008 270);
+    --fit-border: oklch(88% 0.012 270);
+    --fit-text: oklch(18% 0.02 270);
+    --fit-text-muted: oklch(52% 0.015 270);
+    --fit-purple: oklch(52% 0.26 295);
+    --fit-pink: oklch(62% 0.24 340);
+    --fit-gold: oklch(72% 0.16 75);
+    --fit-glow: oklch(52% 0.26 295 / 0.25);
+  }
+
+  .dark {
+    /* FitTry AI - Dark Mode */
+    --background: 240 15% 7%;
+    --foreground: 220 15% 95%;
+    --card: 240 12% 11%;
+    --card-foreground: 220 15% 95%;
+    --popover: 240 12% 11%;
+    --popover-foreground: 220 15% 95%;
+    --primary: 267 84% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 10% 16%;
+    --secondary-foreground: 220 15% 85%;
+    --muted: 240 10% 16%;
+    --muted-foreground: 220 8% 58%;
+    --accent: 328 87% 65%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 10% 20%;
+    --input: 240 10% 18%;
+    --ring: 267 84% 65%;
+
+    --fit-bg: oklch(9.5% 0.012 270);
+    --fit-bg2: oklch(11.5% 0.015 280);
+    --fit-surface: oklch(13% 0.014 270);
+    --fit-surface2: oklch(15.5% 0.016 270);
+    --fit-border: oklch(24% 0.025 270);
+    --fit-text: oklch(92% 0.01 270);
+    --fit-text-muted: oklch(58% 0.015 270);
+    --fit-purple: oklch(60% 0.28 295);
+    --fit-pink: oklch(68% 0.26 340);
+    --fit-gold: oklch(72% 0.16 75);
+    --fit-glow: oklch(60% 0.28 295 / 0.2);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--fit-bg);
+    color: var(--fit-text);
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .gradient-brand {
+    background: linear-gradient(
+      135deg,
+      oklch(52% 0.26 295),
+      oklch(62% 0.24 340)
+    );
+  }
+
+  .gradient-brand-text {
+    background: linear-gradient(
+      135deg,
+      oklch(60% 0.28 295),
+      oklch(68% 0.26 340)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 32px oklch(52% 0.26 295 / 0.35), 0 0 64px
+      oklch(52% 0.26 295 / 0.15);
+  }
+
+  .glow-pink {
+    box-shadow: 0 0 32px oklch(62% 0.24 340 / 0.35);
+  }
+
+  .glass-card {
+    background: oklch(13% 0.014 270 / 0.8);
+    backdrop-filter: blur(16px);
+    border: 1px solid oklch(30% 0.04 270 / 0.6);
+  }
+
+  .light .glass-card {
+    background: oklch(100% 0 0 / 0.85);
+    backdrop-filter: blur(16px);
+    border: 1px solid oklch(88% 0.012 270 / 0.6);
+  }
+
+  .tab-active-glow {
+    background: linear-gradient(
+      135deg,
+      oklch(52% 0.26 295 / 0.2),
+      oklch(62% 0.24 340 / 0.2)
+    );
+  }
+
+  .scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(60% 0.1 270 / 0.15),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 20px oklch(52% 0.26 295 / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px oklch(52% 0.26 295 / 0.6), 0 0 80px
+        oklch(62% 0.24 340 / 0.2);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2.5s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
